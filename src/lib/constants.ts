@@ -7,7 +7,6 @@ export const PERSONAL = {
   github: "https://github.com/muhammadwaqas",
   linkedin: "https://linkedin.com/in/muhammadwaqas",
   experience: "1+ year",
-  currentRole: "Frontend Developer at EPAS Technologies",
 } as const;
 
 export const TECH_STACK = {
