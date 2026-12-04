@@ -1,3 +1,28 @@
+import type { IconType } from "react-icons";
+import { LuArrowLeftRight, LuWebhook } from "react-icons/lu";
+import {
+  SiCss,
+  SiDocker,
+  SiExpress,
+  SiFramer,
+  SiGit,
+  SiGithub,
+  SiHtml5,
+  SiJavascript,
+  SiLaravel,
+  SiMongodb,
+  SiMysql,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPhp,
+  SiReact,
+  SiRedux,
+  SiSupabase,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+} from "react-icons/si";
+
 export const PERSONAL = {
   name: "Muhammad Waqas",
   role: "Full Stack Developer",
@@ -9,20 +34,133 @@ export const PERSONAL = {
   experience: "1+ year",
 } as const;
 
-export const TECH_STACK = {
-  frontend: [
-    "React",
-    "Next.js",
-    "TypeScript",
-    "JavaScript",
-    "Redux",
-    "Tailwind CSS",
-    "SCSS",
-  ],
-  backend: ["PHP", "Laravel", "Node.js", "Express"],
-  database: ["MongoDB", "MySQL", "SQL"],
-  tools: ["Git", "GitHub", "Linux", "Figma", "Vercel", "Docker", "Supabase"],
-} as const;
+export type Skill = {
+  name: string;
+  /* color is the brand color shown on hover. Brands whose mark is black use
+     white, because the skills band is dark. */
+  icons: readonly { Icon: IconType; color: string }[];
+  usedIn?: readonly string[];
+};
+
+export const CORE_SKILLS: readonly Skill[] = [
+  {
+    name: "React",
+    icons: [{ Icon: SiReact, color: "#61dafb" }],
+    usedIn: ["Cricket Net Booking", "Electric Store"],
+  },
+  {
+    name: "Next.js",
+    icons: [{ Icon: SiNextdotjs, color: "#ffffff" }],
+    usedIn: ["Blue Moon Associates", "Snooker Club", "Live Transcription"],
+  },
+  {
+    name: "TypeScript",
+    icons: [{ Icon: SiTypescript, color: "#3178c6" }],
+    usedIn: ["Blue Moon Associates"],
+  },
+  {
+    name: "Node.js",
+    icons: [{ Icon: SiNodedotjs, color: "#5fa04e" }],
+    usedIn: ["Cricket Net Booking", "Live Transcription"],
+  },
+  {
+    name: "Laravel",
+    icons: [{ Icon: SiLaravel, color: "#ff2d20" }],
+    usedIn: ["Food Delivery Platform"],
+  },
+];
+
+export const SKILL_GROUPS: readonly { name: string; skills: readonly Skill[] }[] = [
+  {
+    name: "Frontend",
+    skills: [
+      {
+        name: "JavaScript",
+        icons: [{ Icon: SiJavascript, color: "#f7df1e" }],
+      },
+      {
+        name: "Tailwind CSS",
+        icons: [{ Icon: SiTailwindcss, color: "#06b6d4" }],
+      },
+      {
+        name: "Redux",
+        icons: [{ Icon: SiRedux, color: "#764abc" }],
+      },
+      {
+        name: "Framer Motion",
+        icons: [{ Icon: SiFramer, color: "#0055ff" }],
+      },
+      {
+        name: "HTML and CSS",
+        icons: [{ Icon: SiHtml5, color: "#e34f26" }, { Icon: SiCss, color: "#663399" }],
+      },
+    ],
+  },
+  {
+    name: "Backend",
+    skills: [
+      {
+        name: "Express",
+        icons: [{ Icon: SiExpress, color: "#ffffff" }],
+        usedIn: ["Electric Store"],
+      },
+      {
+        name: "PHP",
+        icons: [{ Icon: SiPhp, color: "#777bb4" }],
+      },
+      {
+        name: "REST APIs",
+        icons: [{ Icon: LuWebhook, color: "#f2ece2" }],
+      },
+      {
+        name: "WebSockets",
+        icons: [{ Icon: LuArrowLeftRight, color: "#f2ece2" }],
+        usedIn: ["Live Transcription"],
+      },
+    ],
+  },
+  {
+    name: "Database",
+    skills: [
+      {
+        name: "MongoDB",
+        icons: [{ Icon: SiMongodb, color: "#47a248" }],
+        usedIn: ["Snooker Club", "Electric Store"],
+      },
+      {
+        name: "MySQL",
+        icons: [{ Icon: SiMysql, color: "#4479a1" }],
+        usedIn: ["Food Delivery Platform"],
+      },
+      {
+        name: "Supabase",
+        icons: [{ Icon: SiSupabase, color: "#3fcf8e" }],
+        usedIn: ["Blue Moon Associates"],
+      },
+    ],
+  },
+  {
+    name: "Tools",
+    skills: [
+      {
+        name: "Git",
+        icons: [{ Icon: SiGit, color: "#f05032" }],
+      },
+      {
+        name: "GitHub",
+        icons: [{ Icon: SiGithub, color: "#ffffff" }],
+      },
+      {
+        name: "Docker",
+        icons: [{ Icon: SiDocker, color: "#2496ed" }],
+      },
+      {
+        name: "Vercel",
+        icons: [{ Icon: SiVercel, color: "#ffffff" }],
+      },
+    ],
+  },
+];
 
 export const NAV_LINKS = [
   { label: "About", href: "#about" },

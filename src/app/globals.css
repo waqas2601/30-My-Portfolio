@@ -125,6 +125,74 @@ body::after {
   color: var(--accent-orange);
 }
 
+/* Skills band: fixed ink in both themes */
+.skills-band {
+  --band-bg: #14110f;
+  --band-text: #f2ece2;
+  --band-muted: #b5ada1;
+  --band-accent: #ff6a3d;
+  --band-line: rgba(242, 236, 226, 0.15);
+  --band-pill: rgba(242, 236, 226, 0.03);
+  --text-muted: #b5ada1; /* icons stay readable on ink in light mode */
+  background-color: var(--band-bg);
+  color: var(--band-text);
+}
+[data-theme="dark"] .skills-band {
+  --band-bg: #0b0909;
+}
+.band-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--band-accent) 50%, transparent);
+  opacity: 0.7;
+}
+
+.skill-pill {
+  border: 1px solid var(--band-line);
+  background-color: var(--band-pill);
+  color: var(--band-text);
+  outline: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.skill-icon {
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+.skill-pill:focus-visible,
+.skill-pill[data-open="true"] {
+  transform: translateY(-2px);
+  border-color: var(--band-accent);
+  color: var(--band-accent);
+  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.7);
+}
+.skill-pill:focus-visible .skill-icon,
+.skill-pill[data-open="true"] .skill-icon {
+  color: var(--brand);
+}
+@media (hover: hover) {
+  .skill-pill:hover {
+    transform: translateY(-2px);
+    border-color: var(--band-accent);
+    color: var(--band-accent);
+    box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.7);
+  }
+  .skill-pill:hover .skill-icon {
+    color: var(--brand);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-pill,
+  .skill-icon {
+    transition: none;
+  }
+}
+
 .bg-grid-pattern {
   background-image:
     linear-gradient(var(--border) 1px, transparent 1px),
@@ -133,7 +201,10 @@ body::after {
 }
 
 .section-padding {
-  padding: 120px 0;
+  --section-pad: 120px;
+  padding: var(--section-pad) 0;
+  /* anchor jumps land the section label 96px below the top of the screen */
+  scroll-margin-top: calc(96px - var(--section-pad));
 }
 
 @keyframes blink {
@@ -149,7 +220,7 @@ body::after {
 
 @media (max-width: 768px) {
   .section-padding {
-    padding: 80px 0;
+    --section-pad: 80px;
   }
 }
 
