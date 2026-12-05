@@ -1,0 +1,70 @@
+/* Projects: screenshots mounted like prints */
+.project-mount {
+  border: 1px solid var(--border);
+  background-color: var(--bg-card);
+  box-shadow: 0 22px 44px -28px rgba(96, 56, 28, 0.45);
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.project-view {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.project-shot:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+.project-shot:focus-visible .project-view {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .project-entry:hover .project-mount {
+    transform: translateY(-4px) rotate(-0.35deg);
+    box-shadow: 0 34px 56px -30px rgba(96, 56, 28, 0.55);
+  }
+  .project-entry:hover .project-view {
+    opacity: 1;
+    transform: none;
+  }
+}
+.dot-fill {
+  transform-origin: left;
+  animation: dot-fill linear forwards;
+}
+@keyframes dot-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.lightbox-btn {
+  border: 1px solid rgba(242, 236, 226, 0.2);
+  color: #f2ece2;
+  cursor: pointer;
+}
+.lightbox-btn:focus-visible {
+  outline: 2px solid #ff6a3d;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .lightbox-btn:hover {
+    border-color: #ff6a3d;
+    color: #ff6a3d;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-mount,
+  .project-view {
+    transition: none;
+  }
+  .project-entry:hover .project-mount {
+    transform: none;
+  }
+}

@@ -162,6 +162,78 @@ export const SKILL_GROUPS: readonly { name: string; skills: readonly Skill[] }[]
   },
 ];
 
+export type Project = {
+  slug: string;
+  title: string;
+  description: string;
+  tech: readonly string[];
+  liveUrl?: string;
+  githubUrl?: string;
+  featured?: boolean;
+  /* real screenshots, e.g. "/projects/blue-moon/1.jpg" (16:10 looks best).
+     While this is empty, placeholder screens are drawn in code. */
+  images: readonly string[];
+};
+
+/* Cards shown before "Show more" (the featured one included), and how many
+   each click adds. */
+export const PROJECTS_VISIBLE = 6;
+export const PROJECTS_STEP = 4;
+
+/* To add a project, add an object here. Order sets the numbering; the one
+   marked featured is shown first and large. */
+export const PROJECTS: readonly Project[] = [
+  {
+    slug: "blue-moon",
+    title: "Blue Moon Associates",
+    description:
+      "A real estate platform with property listings, search and an AI assistant built on Groq.",
+    tech: ["Next.js 14", "TypeScript", "Supabase", "Groq AI"],
+    liveUrl: "https://bluemoonassociates.com.pk",
+    featured: true,
+    images: [],
+  },
+  {
+    slug: "cricket-net",
+    title: "Cricket Net Booking",
+    description:
+      "Players book net slots online, see availability live and pay in the app. Owners run everything from an admin dashboard.",
+    tech: ["React", "Node.js"],
+    images: [],
+  },
+  {
+    slug: "snooker-club",
+    title: "Snooker Club Management",
+    description:
+      "Tracks tables and sessions for a snooker club so the owner always knows what is running.",
+    tech: ["Next.js", "MongoDB"],
+    images: [],
+  },
+  {
+    slug: "electric-store",
+    title: "Electric Store Management",
+    description: "Inventory, invoices and a dashboard for running an electric store day to day.",
+    tech: ["React", "Express", "MongoDB"],
+    images: [],
+  },
+  {
+    slug: "food-delivery",
+    title: "Food Delivery Platform",
+    description:
+      "One system for restaurants, customers and riders, each with their own role and view.",
+    tech: ["Laravel", "MySQL"],
+    images: [],
+  },
+  {
+    slug: "transcription",
+    title: "Live Transcription App",
+    description:
+      "Speech to text in real time. Audio streams over WebSockets and is transcribed with OpenAI Whisper.",
+    tech: ["Next.js", "OpenAI Whisper", "WebSockets"],
+    images: [],
+  },
+];
+
 export const NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "Stack", href: "#stack" },
