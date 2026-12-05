@@ -234,6 +234,34 @@ export const PROJECTS: readonly Project[] = [
   },
 ];
 
+export type Experience = {
+  role: string;
+  /* "2025 to Present": the part before " to " is shown large */
+  period: string;
+  place: string;
+  intro: string;
+  /* `link` turns that exact piece of the text into a link */
+  highlights: readonly { text: string; link?: { label: string; href: string } }[];
+};
+
+/* Newest first. */
+export const EXPERIENCE: readonly Experience[] = [
+  {
+    role: "Freelance Full Stack Developer",
+    period: "2025 to Present",
+    place: "Islamabad, Pakistan",
+    intro: "Most of my clients come by referral, so every project has to earn the next one.",
+    highlights: [
+      {
+        text: "Built a real estate platform from scratch. It's live at bluemoonassociates.com.pk.",
+        link: { label: "bluemoonassociates.com.pk", href: "https://bluemoonassociates.com.pk" },
+      },
+      { text: "Made management systems for a cricket net, a snooker club and an electric store." },
+      { text: "Also built a multi-role food delivery platform and a real-time transcription app." },
+    ],
+  },
+];
+
 export const NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "Stack", href: "#stack" },
