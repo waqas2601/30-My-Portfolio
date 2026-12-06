@@ -92,7 +92,7 @@ export default function About() {
 
             <a
               href="/resume.pdf"
-              download
+              download="Muhammad_Waqas_Resume.pdf"
               className="btn-accent inline-flex items-center rounded-md px-6 py-3 text-sm"
               style={{ fontFamily: "var(--font-body)", fontWeight: 500 }}
             >

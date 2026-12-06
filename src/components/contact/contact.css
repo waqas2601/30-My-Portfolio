@@ -1,0 +1,87 @@
+/* Used on the fixed dark band, so colors come from the --band-* tokens. */
+.contact-field {
+  width: 100%;
+  border: 1px solid rgba(242, 236, 226, 0.22);
+  border-radius: 10px;
+  background-color: var(--band-pill);
+  color: var(--band-text);
+  caret-color: var(--band-accent);
+  color-scheme: dark;
+  transition: border-color 0.2s ease;
+}
+.contact-field:focus-visible {
+  border-color: var(--band-accent);
+  outline: 2px solid var(--band-accent);
+  outline-offset: 2px;
+}
+.contact-field[aria-invalid="true"] {
+  border-color: var(--band-accent);
+}
+/* keep browser autofill readable on ink */
+.contact-field:-webkit-autofill {
+  -webkit-text-fill-color: var(--band-text);
+  box-shadow: 0 0 0 100px var(--band-bg) inset;
+}
+
+.contact-send {
+  background-color: var(--band-accent);
+  color: #14110f;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+.contact-send:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.contact-link:focus-visible {
+  outline: 2px solid var(--band-accent);
+  outline-offset: 3px;
+}
+
+.contact-row {
+  border-top: 1px solid var(--band-line);
+}
+.contact-arrow {
+  color: var(--band-accent);
+  transition: transform 0.2s ease;
+}
+.contact-row:focus-visible .contact-arrow {
+  transform: translate(3px, -3px);
+}
+
+.contact-quiet {
+  color: var(--band-muted);
+  transition: color 0.2s ease;
+}
+.contact-quiet:focus-visible {
+  color: var(--band-accent);
+}
+
+@media (hover: hover) {
+  .contact-field:hover {
+    border-color: rgba(242, 236, 226, 0.4);
+  }
+  .contact-field:focus-visible,
+  .contact-field[aria-invalid="true"]:hover {
+    border-color: var(--band-accent);
+  }
+  .contact-send:not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+  .contact-row:hover .contact-arrow {
+    transform: translate(3px, -3px);
+  }
+  .contact-quiet:hover {
+    color: var(--band-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-send,
+  .contact-arrow {
+    transition: none;
+  }
+}

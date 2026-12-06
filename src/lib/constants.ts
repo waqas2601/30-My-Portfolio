@@ -1,22 +1,26 @@
 import type { IconType } from "react-icons";
-import { LuArrowLeftRight, LuWebhook } from "react-icons/lu";
+import { LuArrowLeftRight, LuAudioLines, LuBriefcase, LuCpu, LuKeyboard, LuRefreshCw, LuSheet, LuWebhook } from "react-icons/lu";
 import {
   SiCss,
   SiDocker,
   SiExpress,
+  SiFigma,
   SiFramer,
   SiGit,
   SiGithub,
   SiHtml5,
   SiJavascript,
   SiLaravel,
+  SiLinux,
   SiMongodb,
   SiMysql,
   SiNextdotjs,
   SiNodedotjs,
   SiPhp,
+  SiPostgresql,
   SiReact,
   SiRedux,
+  SiSass,
   SiSupabase,
   SiTailwindcss,
   SiTypescript,
@@ -29,8 +33,8 @@ export const PERSONAL = {
   location: "Islamabad, Pakistan",
   email: "muhammadwaqas2601@gmail.com",
   portfolio: "muhammadwaqas.site",
-  github: "https://github.com/muhammadwaqas",
-  linkedin: "https://linkedin.com/in/muhammadwaqas",
+  github: "https://github.com/waqas2601",
+  linkedin: "https://www.linkedin.com/in/muhammadwaqas-dev/",
   experience: "1+ year",
 } as const;
 
@@ -94,6 +98,10 @@ export const SKILL_GROUPS: readonly { name: string; skills: readonly Skill[] }[]
         name: "HTML and CSS",
         icons: [{ Icon: SiHtml5, color: "#e34f26" }, { Icon: SiCss, color: "#663399" }],
       },
+      {
+        name: "SCSS",
+        icons: [{ Icon: SiSass, color: "#cc6699" }],
+      },
     ],
   },
   {
@@ -133,9 +141,28 @@ export const SKILL_GROUPS: readonly { name: string; skills: readonly Skill[] }[]
         usedIn: ["Food Delivery Platform"],
       },
       {
+        name: "PostgreSQL",
+        icons: [{ Icon: SiPostgresql, color: "#4169e1" }],
+      },
+      {
         name: "Supabase",
         icons: [{ Icon: SiSupabase, color: "#3fcf8e" }],
         usedIn: ["Blue Moon Associates"],
+      },
+    ],
+  },
+  {
+    name: "AI and APIs",
+    skills: [
+      {
+        name: "Groq API",
+        icons: [{ Icon: LuCpu, color: "#f2ece2" }],
+        usedIn: ["Blue Moon Associates"],
+      },
+      {
+        name: "OpenAI Whisper API",
+        icons: [{ Icon: LuAudioLines, color: "#f2ece2" }],
+        usedIn: ["Live Transcription"],
       },
     ],
   },
@@ -153,10 +180,41 @@ export const SKILL_GROUPS: readonly { name: string; skills: readonly Skill[] }[]
       {
         name: "Docker",
         icons: [{ Icon: SiDocker, color: "#2496ed" }],
+        usedIn: ["Blue Moon Associates"],
+      },
+      {
+        name: "Linux",
+        icons: [{ Icon: SiLinux, color: "#fcc624" }],
+      },
+      {
+        name: "Figma",
+        icons: [{ Icon: SiFigma, color: "#f24e1e" }],
       },
       {
         name: "Vercel",
         icons: [{ Icon: SiVercel, color: "#ffffff" }],
+        usedIn: ["Blue Moon Associates"],
+      },
+      {
+        name: "CI/CD",
+        icons: [{ Icon: LuRefreshCw, color: "#f2ece2" }],
+      },
+    ],
+  },
+  {
+    name: "Data and Office",
+    skills: [
+      {
+        name: "Microsoft Excel",
+        icons: [{ Icon: LuSheet, color: "#f2ece2" }],
+      },
+      {
+        name: "MS Office",
+        icons: [{ Icon: LuBriefcase, color: "#f2ece2" }],
+      },
+      {
+        name: "Data entry",
+        icons: [{ Icon: LuKeyboard, color: "#f2ece2" }],
       },
     ],
   },
@@ -261,6 +319,18 @@ export const EXPERIENCE: readonly Experience[] = [
     ],
   },
 ];
+
+/* Direct ways to reach me, used by the contact section and the footer. */
+export const CONTACT_LINKS = [
+  { label: "Email", value: PERSONAL.email, href: `mailto:${PERSONAL.email}`, external: false },
+  { label: "GitHub", value: "github.com/waqas2601", href: PERSONAL.github, external: true },
+  {
+    label: "LinkedIn",
+    value: "linkedin.com/in/muhammadwaqas-dev",
+    href: PERSONAL.linkedin,
+    external: true,
+  },
+] as const;
 
 export const NAV_LINKS = [
   { label: "About", href: "#about" },

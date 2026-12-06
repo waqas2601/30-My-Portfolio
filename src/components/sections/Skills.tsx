@@ -134,12 +134,12 @@ export default function Skills() {
               initial={initial}
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
-              className="grid grid-cols-1 gap-5 py-8 md:grid-cols-[280px_1fr] md:gap-10 md:py-10"
+              className="grid grid-cols-1 gap-5 py-8 md:grid-cols-[300px_1fr] md:gap-10 lg:grid-cols-[340px_1fr] md:py-10"
               style={{ borderTop: "1px solid var(--band-line)" }}
             >
               <div className="flex items-start gap-2">
                 <h4
-                  className="text-2xl md:text-3xl"
+                  className="text-2xl lg:text-3xl"
                   style={{
                     fontFamily: "var(--font-display)",
                     fontWeight: 700,
