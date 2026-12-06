@@ -48,7 +48,7 @@ export default function About() {
         <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           {/* Left: photo */}
           <motion.div {...reveal()} className="mx-auto w-full max-w-[400px] pr-3 lg:mx-0">
-            <PhotoFrame src="/photo.jpg" alt={PERSONAL.name} />
+            <PhotoFrame src="/photo.jpg" alt={`Portrait of ${PERSONAL.name}`} />
           </motion.div>
 
           {/* Right: content */}

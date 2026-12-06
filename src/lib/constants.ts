@@ -110,7 +110,7 @@ export const SKILL_GROUPS: readonly { name: string; skills: readonly Skill[] }[]
       {
         name: "Express",
         icons: [{ Icon: SiExpress, color: "#ffffff" }],
-        usedIn: ["Electric Store"],
+        usedIn: ["Cricket Net Booking", "Electric Store"],
       },
       {
         name: "PHP",

@@ -123,7 +123,7 @@ export default function ContactForm() {
     };
     return (
       <div className="flex flex-col gap-2">
-        <label htmlFor={props.id} className="text-xs" style={{ ...mono, color: "var(--band-muted)" }}>
+        <label htmlFor={props.id} className="text-xs" style={{ ...mono, color: "#d9d2c7" }}>
           {label}
         </label>
         {name === "message" ? (

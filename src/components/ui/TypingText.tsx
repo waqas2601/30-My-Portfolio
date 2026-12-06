@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 
 const WORDS = ["Full Stack Developer", "React Developer", "Laravel Developer"];
 
@@ -8,8 +9,10 @@ export default function TypingText() {
   const [wordIndex, setWordIndex] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const reduceMotion = useReducedMotionSafe();
 
   useEffect(() => {
+    if (reduceMotion) return;
     const current = WORDS[wordIndex];
 
     if (!deleting && text === current) {
@@ -34,7 +37,7 @@ export default function TypingText() {
       deleting ? 35 : 80
     );
     return () => clearTimeout(timeout);
-  }, [text, deleting, wordIndex]);
+  }, [text, deleting, wordIndex, reduceMotion]);
 
   return (
     <span
@@ -45,12 +48,10 @@ export default function TypingText() {
         letterSpacing: "0.3px",
       }}
     >
-      {text}
-      <span
-        style={{ color: "var(--accent-orange)", animation: "blink 1s step-end infinite" }}
-      >
-        |
-      </span>
+      {reduceMotion ? WORDS[0] : text}
+      {!reduceMotion && (
+        <span style={{ color: "var(--accent-orange)", animation: "blink 1s step-end infinite" }}>|</span>
+      )}
     </span>
   );
 }

@@ -1,9 +1,9 @@
 /* Used on the fixed dark band, so colors come from the --band-* tokens. */
 .contact-field {
   width: 100%;
-  border: 1px solid rgba(242, 236, 226, 0.22);
+  border: 1px solid rgba(242, 236, 226, 0.25);
   border-radius: 10px;
-  background-color: var(--band-pill);
+  background-color: rgba(242, 236, 226, 0.09);
   color: var(--band-text);
   caret-color: var(--band-accent);
   color-scheme: dark;
@@ -62,7 +62,7 @@
 
 @media (hover: hover) {
   .contact-field:hover {
-    border-color: rgba(242, 236, 226, 0.4);
+    border-color: rgba(242, 236, 226, 0.45);
   }
   .contact-field:focus-visible,
   .contact-field[aria-invalid="true"]:hover {

@@ -14,15 +14,22 @@ export default function ParticlesBackground({ theme }: { theme: "light" | "dark"
   const particleOpacity = theme === "dark" ? 0.45 : 0.55;
   const linkOpacity = theme === "dark" ? 0.18 : 0.25;
 
+  // this component only runs in the browser, so these can be read directly
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const small = window.matchMedia("(max-width: 767px)").matches;
+
   const options: ISourceOptions = useMemo(
     () => ({
       fullScreen: { enable: false },
       fpsLimit: 60,
+      // stop drawing when the tab is hidden or the hero is scrolled out of view
+      pauseOnBlur: true,
+      pauseOnOutsideViewport: true,
       background: { color: { value: "transparent" } },
       detectRetina: true,
       particles: {
         number: {
-          value: 70,
+          value: small ? 40 : 70,
           density: { enable: true, width: 1440, height: 900 },
         },
         // tsparticles v4 reads dot color from `paint`, not `color`
@@ -37,7 +44,7 @@ export default function ParticlesBackground({ theme }: { theme: "light" | "dark"
           width: 1,
         },
         move: {
-          enable: true,
+          enable: !still,
           speed: 0.5,
           direction: "none",
           random: true,
@@ -47,7 +54,7 @@ export default function ParticlesBackground({ theme }: { theme: "light" | "dark"
       },
       interactivity: {
         events: {
-          onHover: { enable: true, mode: "repulse" },
+          onHover: { enable: !still, mode: "repulse" },
           resize: { enable: true },
         },
         modes: {
@@ -61,7 +68,7 @@ export default function ParticlesBackground({ theme }: { theme: "light" | "dark"
         },
       },
     }),
-    [dotColor, particleOpacity, linkOpacity]
+    [dotColor, particleOpacity, linkOpacity, still, small]
   );
 
   return (

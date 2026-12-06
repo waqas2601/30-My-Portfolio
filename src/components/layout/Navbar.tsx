@@ -1,15 +1,60 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useTheme } from "@/lib/ThemeContext";
 import { NAV_LINKS } from "@/lib/constants";
+import { useIntroDone } from "@/components/ui/HomeShell";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const intro = useIntroDone();
+
+  const navRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // while the mobile menu is open: page stays still, Escape closes, Tab stays inside
+  useEffect(() => {
+    if (!menuOpen) return;
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+
+    const close = () => {
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        close();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = [
+        ...(navRef.current?.querySelectorAll<HTMLElement>("a[href], button") ?? []),
+        ...(menuRef.current?.querySelectorAll<HTMLElement>("a[href]") ?? []),
+      ].filter((el) => el.offsetParent !== null);
+      if (!items.length) return;
+      const at = items.indexOf(document.activeElement as HTMLElement);
+      const next = e.shiftKey ? (at <= 0 ? items.length - 1 : at - 1) : (at + 1) % items.length;
+      e.preventDefault();
+      items[next].focus();
+    };
+    // the menu is hidden above 768px, so close it if the window grows
+    const onResize = () => window.innerWidth > 768 && setMenuOpen(false);
+
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    menuRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
+    return () => {
+      root.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -20,8 +65,10 @@ export default function Navbar() {
   return (
     <>
       <motion.nav
+        ref={navRef}
+        aria-label="Main"
         initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
+        animate={intro ? { y: 0, opacity: 1 } : undefined}
         transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
         style={{
           position: "fixed",
@@ -90,7 +137,7 @@ export default function Navbar() {
             onClick={toggleTheme}
             className="icon-btn flex h-10 w-10 cursor-pointer items-center justify-center rounded-full"
             style={{ fontSize: "16px" }}
-            aria-label="Toggle theme"
+            aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
           >
             {theme === "light" ? "🌙" : "☀️"}
           </button>
@@ -110,7 +157,10 @@ export default function Navbar() {
 
           {/* Mobile menu button */}
           <button
+            ref={menuButtonRef}
             className="mobile-menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
             onClick={() => setMenuOpen(!menuOpen)}
             style={{
               display: "none",
@@ -121,7 +171,7 @@ export default function Navbar() {
               cursor: "pointer",
               padding: "4px",
             }}
-            aria-label="Toggle menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
             <span
               style={{
@@ -166,6 +216,8 @@ export default function Navbar() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
+          ref={menuRef}
+          id="mobile-menu"
           className="mobile-menu px-6 py-6"
           style={{
             position: "fixed",

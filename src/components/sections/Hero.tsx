@@ -3,9 +3,13 @@
 import { motion } from "framer-motion";
 import { useTheme } from "@/lib/ThemeContext";
 import { PERSONAL } from "@/lib/constants";
-import ParticlesBackground from "@/components/ui/ParticlesBackground";
+import dynamic from "next/dynamic";
+import { useIntroDone } from "@/components/ui/HomeShell";
 import TypingText from "@/components/ui/TypingText";
 import HeroAvatar from "@/components/ui/HeroAvatar";
+
+// loaded after the page and the intro, in the browser only: the page never waits for it
+const ParticlesBackground = dynamic(() => import("@/components/ui/ParticlesBackground"), { ssr: false });
 
 function GithubIcon() {
   return (
@@ -40,6 +44,7 @@ const SOCIALS = [
 
 export default function Hero() {
   const { theme } = useTheme();
+  const intro = useIntroDone();
 
   return (
     <section
@@ -47,14 +52,16 @@ export default function Hero() {
       className="relative flex min-h-screen items-center overflow-hidden py-32"
       style={{ backgroundColor: "var(--bg-primary)" }}
     >
-      <ParticlesBackground theme={theme} />
+      {/* starts after the intro lifts, so it never competes with the first load */}
+      {intro && <ParticlesBackground theme={theme} />}
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-6 lg:grid-cols-[1.25fr_1fr] lg:gap-10">
         {/* Left: text */}
         <div>
           <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            // slide only, never transparent: the headline is the first thing the page paints
+            initial={{ y: 16 }}
+            animate={intro ? { y: 0 } : undefined}
             transition={{ duration: 0.6 }}
             className="mb-6 text-[clamp(30px,11vw,64px)] lg:text-[clamp(40px,5vw,64px)]"
             style={{
@@ -73,7 +80,7 @@ export default function Hero() {
 
           <motion.div
             initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={intro ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mb-8 flex items-center gap-2"
             style={{ minHeight: "28px" }}
@@ -84,7 +91,7 @@ export default function Hero() {
 
           <motion.div
             initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={intro ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.6, delay: 0.3 }}
             className="mb-10 flex flex-wrap items-center gap-3"
           >
@@ -128,7 +135,7 @@ export default function Hero() {
 
           <motion.div
             initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={intro ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.6, delay: 0.4 }}
             className="flex items-center gap-3"
           >
@@ -151,7 +158,7 @@ export default function Hero() {
         <motion.div
           className="w-full"
           initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
+          animate={intro ? { opacity: 1, scale: 1 } : undefined}
           transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
         >
           <HeroAvatar />
@@ -160,7 +167,7 @@ export default function Hero() {
 
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        animate={intro ? { opacity: 1 } : undefined}
         transition={{ duration: 0.6, delay: 0.6 }}
         className="absolute bottom-10 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex"
       >

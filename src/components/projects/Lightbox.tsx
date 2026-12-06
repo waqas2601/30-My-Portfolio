@@ -64,8 +64,6 @@ export default function Lightbox({ project, start, opener, onClose }: Props) {
     return () => document.removeEventListener("keydown", onKey);
   }, [count, onClose]);
 
-  const shift = reduceMotion ? 0 : 60;
-
   return createPortal(
     <motion.div
       ref={dialogRef}
@@ -127,14 +125,15 @@ export default function Lightbox({ project, start, opener, onClose }: Props) {
               key={index}
               custom={direction}
               variants={{
-                enter: (d: number) => ({ opacity: 0, x: d * shift }),
-                center: { opacity: 1, x: 0 },
-                exit: (d: number) => ({ opacity: 0, x: d * -shift }),
+                // same push as the project cards: old screen leaves as the new one arrives
+                enter: (d: number) => ({ x: `${d * 100}%` }),
+                center: { x: "0%" },
+                exit: (d: number) => ({ x: `${d * -100}%` }),
               }}
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: reduceMotion ? 0 : 0.3, ease: "easeOut" }}
+              transition={{ duration: reduceMotion ? 0 : 0.4, ease: [0.65, 0, 0.35, 1] }}
               className="pointer-events-none absolute inset-0 select-none"
             >
               <ProjectScreen project={project} index={index} sizes="100vw" fit="contain" />

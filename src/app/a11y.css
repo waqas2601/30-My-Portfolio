@@ -1,0 +1,39 @@
+/* Accessibility and reduced-motion rules */
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100001;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: var(--accent-orange);
+  color: var(--on-accent);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* one clear focus ring for anything without its own */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  /* no intro cover */
+  .intro-cover {
+    display: none !important;
+  }
+}

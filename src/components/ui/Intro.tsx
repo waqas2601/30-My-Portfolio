@@ -2,33 +2,60 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 
-export default function Intro({ onComplete }: { onComplete: () => void }) {
+export default function Intro({ onDone }: { onDone: () => void }) {
   const [progress, setProgress] = useState(0);
-  const [show, setShow] = useState(true);
+  const [dismissed, setDismissed] = useState(false);
+  const reduceMotion = useReducedMotionSafe();
+  // less motion: no intro at all, the page is simply there
+  const show = !dismissed && !reduceMotion;
 
   useEffect(() => {
+    if (reduceMotion) {
+      onDone();
+      return;
+    }
+
+    const timers: ReturnType<typeof setTimeout>[] = [];
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(() => {
-            setShow(false);
-            setTimeout(onComplete, 1000);
-          }, 400);
+          timers.push(
+            setTimeout(() => {
+              setDismissed(true);
+              onDone();
+            }, 400)
+          );
           return 100;
         }
         return prev + 2;
       });
     }, 30);
 
-    return () => clearInterval(interval);
-  }, [onComplete]);
+    return () => {
+      clearInterval(interval);
+      timers.forEach(clearTimeout);
+    };
+  }, [onDone, reduceMotion]);
+
+  // keep the page still while the cover is up
+  useEffect(() => {
+    if (!show) return;
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = "";
+    };
+  }, [show]);
 
   return (
     <AnimatePresence>
       {show && (
         <motion.div
+          aria-hidden="true"
+          className="intro-cover"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8, ease: "easeInOut" }}

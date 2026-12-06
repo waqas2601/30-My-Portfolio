@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useSyncExternalStore } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import AvatarIllustration from "@/components/ui/AvatarIllustration";
 
 const MAX_TILT = 15;
@@ -23,11 +23,13 @@ function getServerHoverCapability() {
 
 export default function HeroAvatar() {
   const ref = useRef<HTMLDivElement>(null);
-  const tiltEnabled = useSyncExternalStore(
+  const reduceMotion = useReducedMotion();
+  const hoverCapable = useSyncExternalStore(
     subscribeToHoverCapability,
     getHoverCapability,
     getServerHoverCapability
   );
+  const tiltEnabled = hoverCapable && !reduceMotion;
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
